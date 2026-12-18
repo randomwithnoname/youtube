@@ -132,7 +132,6 @@ html[it-hide-animated-thumbnails='true'] #mouseover-overlay,
 html[it-hide-animated-thumbnails='true'] .mouseover-play,
 html[it-hide-animated-thumbnails='true'] .mouseover-img,
 html[it-hide-animated-thumbnails='true'] #preview>ytd-video-preview,
-html[it-hide-animated-thumbnails='true'] .ytwTopLandscapeImageLayoutViewModelHostImageHoverOverlayContainer,
 /*--------------------------------------------------------------
 # HIDE BUTTONS ON THUMBNAILS
 --------------------------------------------------------------*/
@@ -143,6 +142,7 @@ html[it-hide-thumbnail-overlay='true'] #player-controls.ytd-video-preview,
 --------------------------------------------------------------*/
 html[it-hide-thumbnail-icon='true'] .yt-spec-avatar-shape.yt-spec-avatar-shape__button.yt-spec-avatar-shape__button--button-medium.yt-spec-avatar-shape__button--tappable,
 html[it-hide-thumbnail-icon='true'] :is(ytd-video-renderer,ytd-promoted-video-renderer) a#channel-thumbnail,
+html[it-hide-thumbnail-icon='true'] :is(ytd-rich-item-renderer, ytd-video-renderer, ytd-compact-video-renderer, ytd-grid-video-renderer, ytd-playlist-video-renderer, yt-lockup-view-model) :is(yt-avatar-shape, .yt-content-metadata-view-model-wiz__avatar, .yt-lockup-metadata-view-model-wiz__avatar),
 /*------------------------------------------------------------------------------
 # HIDE AI SUMMARY
 ------------------------------------------------------------------------------*/

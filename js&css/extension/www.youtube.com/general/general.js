@@ -84,8 +84,53 @@ extension.features.youtubeHomePage = function (anything) {
 		) {
 			window.addEventListener('click', this.youtubeHomePage, true);
 		}
+
+		this.hideHomeRecommendations();
 	}
 };
+
+extension.features.hideHomeRecommendations = function () {
+	const feature = extension.features.hideHomeRecommendations;
+	const shouldHide = extension.storage.get('youtube_home_page') === 'hidecontent'
+		&& location.pathname === '/';
+
+	if (!shouldHide) {
+		if (feature.observer) {
+			feature.observer.disconnect();
+			feature.observer = null;
+		}
+
+		for (const { element, placeholder } of feature.removed) {
+			if (placeholder.parentNode) {
+				placeholder.parentNode.replaceChild(element, placeholder);
+			}
+		}
+		feature.removed = [];
+		return;
+	}
+
+	const removeReloadContent = function () {
+		document.querySelectorAll('ytd-rich-grid-renderer #reload-content').forEach(function (element) {
+			const placeholder = document.createComment('home-recommendations-placeholder');
+			element.parentNode.insertBefore(placeholder, element);
+			feature.removed.push({ element, placeholder });
+			element.remove();
+		});
+	};
+
+	removeReloadContent();
+
+	if (!feature.observer && document.documentElement) {
+		feature.observer = new MutationObserver(removeReloadContent);
+		feature.observer.observe(document.documentElement, {
+			childList: true,
+			subtree: true
+		});
+	}
+};
+
+extension.features.hideHomeRecommendations.removed = [];
+extension.features.hideHomeRecommendations.observer = null;
 
 /*--------------------------------------------------------------
 # COLLAPSE OF SUBSCRIPTION SECTIONS

@@ -11,6 +11,7 @@ window.addEventListener('yt-navigate-finish', function () {
 	extension.features.trackWatchedVideos();
 	extension.features.thumbnailsQuality();
 	extension.features.stickyNavigation();
+	extension.features.hideHomeRecommendations();
 	extension.features.hideSponsoredVideosOnHome?.();
 });
 

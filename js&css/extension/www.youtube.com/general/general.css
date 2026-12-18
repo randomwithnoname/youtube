@@ -132,6 +132,7 @@ html[it-hide-animated-thumbnails='true'] #mouseover-overlay,
 html[it-hide-animated-thumbnails='true'] .mouseover-play,
 html[it-hide-animated-thumbnails='true'] .mouseover-img,
 html[it-hide-animated-thumbnails='true'] #preview>ytd-video-preview,
+html[it-hide-animated-thumbnails='true'] .ytwTopLandscapeImageLayoutViewModelHostImageHoverOverlayContainer,
 /*--------------------------------------------------------------
 # HIDE BUTTONS ON THUMBNAILS
 --------------------------------------------------------------*/
